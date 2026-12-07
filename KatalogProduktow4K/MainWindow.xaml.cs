@@ -14,9 +14,11 @@ namespace KatalogProduktow4K
 {
     public partial class MainWindow : Window
     {
+        // Lista produktów przechowywana w pamięci programu.
         public ObservableCollection<Produkt> Produkty { get; } = new();
         public MainWindow()
         {
+            // Tworzy kontrolki opisane w pliku MainWindow.xaml.
             InitializeComponent();
             KategorieComboBox.ItemsSource = new string[] { "Elektronika", "Odzież", "Książki", "Meble" };
             KategorieComboBox.SelectedIndex = 0;
@@ -24,9 +26,11 @@ namespace KatalogProduktow4K
             Produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             Produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
 
+            // Ustawia okno jako źródło danych dla wiązań w XAML.
             DataContext = this;
         }
 
+        // Obsługuje kliknięcie przycisku obliczania wartości.
         private void Oblicz(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(NazwaTextBox.Text))
@@ -49,17 +53,22 @@ namespace KatalogProduktow4K
                 return;
             }
 
+            // Pobiera wybraną kategorię albo ustawia wartość domyślną.
             string kategoria = KategorieComboBox.SelectedItem as string ?? "brak kategorii";
+            // Oblicza wartość zamówienia.
             double wartoscZamowienia = cena * ilosc;
 
             if (PromocjaCheckBox.IsChecked == true)
             {
+                // Obniża wartość o 10 procent.
                 wartoscZamowienia *= 0.9;
             }
 
+            // Wyświetla wynik w oknie.
             WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł";
         }
 
+        // Obsługuje dodawanie nowego produktu.
         private void DodajProdukt(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(NazwaTextBox.Text))
@@ -79,6 +88,7 @@ namespace KatalogProduktow4K
             Produkty.Add(new Produkt { Nazwa = NazwaTextBox.Text, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
         }
 
+        // Obsługuje usuwanie zaznaczonego produktu.
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
             if (ListaProduktow.SelectedItem is Produkt wybranyProdukt)
@@ -98,6 +108,7 @@ namespace KatalogProduktow4K
             }
         }
 
+        // Wczytuje dane produktu po wybraniu go na liście.
         private void PokazZaznaczony(object sender, SelectionChangedEventArgs e)
         {
             if (ListaProduktow.SelectedItem is not Produkt produkt)
@@ -111,6 +122,7 @@ namespace KatalogProduktow4K
             KategorieComboBox.SelectedItem = produkt.Kategoria;
         }
 
+        // Zapisuje zmiany w zaznaczonym produkcie.
         private void Zapisz(object sender, RoutedEventArgs e)
         {
             if (ListaProduktow.SelectedItem is not Produkt produkt)
